@@ -4,7 +4,17 @@ import { Link, NavLink } from "react-router-dom";
 import { shopContext } from "../context/ShopContext";
 
 function Navbar() {
-  const { sideMenuOpen, setSideMenuOpen, toggleSearch} = useContext(shopContext);
+  const [totalCartItemsCount, setTotalCartItemsCount] = useState("");
+  const {
+    sideMenuOpen,
+    setSideMenuOpen,
+    toggleSearch,
+    getTotalCartItemsCount,
+  } = useContext(shopContext);
+
+  useEffect(() => {
+    setTotalCartItemsCount(() => getTotalCartItemsCount());
+  }, [getTotalCartItemsCount]);
 
   return (
     <div className="flex items-center justify-between py-5 font-medium">
@@ -32,7 +42,7 @@ function Navbar() {
 
       <div className="flex items-center gap-6">
         <img
-        onClick={()=> toggleSearch()}
+          onClick={() => toggleSearch()}
           src={assets.search_icon}
           className="w-5 cursor-pointer"
           alt="search icon"
@@ -55,7 +65,7 @@ function Navbar() {
         <Link to="/cart" className="relative">
           <img src={assets.cart_icon} className="w-5 min-w-5" alt="cart icon" />
           <p className="flex justify-center items-center absolute right-[-5px] bottom-[-5px] w-4 text-center leading-4 bg-black text-white aspect-square rounded-full text-[8px]">
-            10
+            {totalCartItemsCount ?? "0"}
           </p>
         </Link>
         <img

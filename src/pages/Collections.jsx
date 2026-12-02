@@ -5,7 +5,7 @@ import Title from "../components/Title";
 import ProductItem from "../components/ProductItem";
 
 function Collections() {
-  const { products } = useContext(shopContext);
+  const { products, search, showSearch } = useContext(shopContext);
   const [showFilter, setShowFilter] = useState(true);
   const [filterProduct, setFilterProduct] = useState([]);
   const [category, setCategory] = useState([]);
@@ -34,6 +34,13 @@ function Collections() {
 
   const productsFilter = () => {
     let filteredProducts = products.slice();
+   
+    if (showSearch && search) {
+      filteredProducts = products.filter((item) =>
+        item.name.toLowerCase().includes(search.toLowerCase()),
+      );
+    }
+
     if (category.length > 0) {
       filteredProducts = filteredProducts.filter((item) =>
         category.includes(item.category),
@@ -66,7 +73,7 @@ function Collections() {
   };
   useEffect(() => {
     productsFilter();
-  }, [subCategory, category]);
+  }, [subCategory, category, search, showSearch]);
 
   useEffect(() => {
     sortProduct();
